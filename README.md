@@ -24,6 +24,7 @@ https://github.com/user-attachments/assets/5b94d46f-8d0a-4144-98ae-d60cf7059f60
 * **Automated Pre-Check Summary & LMS-Level Settings Snapshot:** Computes deterministic counts and percentages at the top of the Markdown bundle (image `alt`-text compliance, descriptive hyperlink rates, heading/table accessibility flags, native Canvas rubric coverage, Gradebook weighting mode, and installed LTI tools).
 * **Exact Location Breadcrumbs:** Stamps every extracted artifact with `[Location: Module > Item]` headers to support strict citation and zero-assumption grounding inside the OQRA Google Gem.
 * **FERPA-Safe by Design:** Extracts only course design structures and instructional content—no student rosters, grades, submissions, or discussion replies are ever pulled.
+* **Transparent Multimodal Tradeoff (v4 Roadmap):** Moving from PDF printouts to a Markdown-first API pipeline prioritizes speed while temporarily trading away automatic visual inspection of instructional graphics; see [Known Tradeoff & Roadmap: Multimodal Graphic Analysis](#known-tradeoff--roadmap-multimodal-graphic-analysis) for the hybrid upload workaround and v4 plans.
 
 ---
 
@@ -162,6 +163,22 @@ OQRA v3's pre-check header is strictly grounded in live API and HTML metadata. T
 
 * **Automated Deterministically:** Image `alt` attributes & decorative tags, raw/generic hyperlinks, non-link underlining, native HTML heading hierarchy & table headers, scanned PDF warnings, native Canvas rubric ratios, Gradebook assignment group weights, installed LTI tools, and module/item publishing states.
 * **Manual Reviewer Verification Required:** Video caption accuracy/synchronization (`GR-S8.5`), audio clarity & media player usability (`GR-S8.6`), text color contrast (`GR-S8.2`), live HTTP 404 link checks (`GR-S8.1`), third-party publisher content behind logins, and Course Worksheet exceptions.
+
+---
+
+## Known Tradeoff & Roadmap: Multimodal Graphic Analysis
+
+Switching from manual PDF printouts (**OQRA v2**) to a Markdown-first Canvas API bundle (**OQRA v3**) dramatically reduces course preparation time (~1 hour → ~1 minute), but introduces one important architectural tradeoff regarding visual media.
+
+### What Changed from v2 to v3
+* **OQRA v2 (PDF-Based Multimodal Review):** Because v2 processed PDF printouts of Canvas pages directly, Gemini's native multimodal vision could inspect rendered page visuals—evaluating pedagogical graphic design, visual layout, readability, and image content using the dedicated graphics criteria and guardrails built into the OQRA knowledgebase and system prompt.
+* **OQRA v3 (Markdown-First Automated Pipeline):** To eliminate manual Print-to-PDF prep, v3 extracts live Canvas HTML into a single text-based `.md` file. While the script audits technical HTML attributes (such as detecting missing `alt` attributes, raw filename `alt` tags, and decorative markers), it passes images to the Gem as structured text placeholders (e.g., `[IMAGE | ALT: "..."]`) rather than visual pixels. As a result, the default automated `.md` workflow **cannot visually evaluate pedagogical graphic design** or verify whether an image's `alt` text accurately reflects what the graphic actually depicts.
+
+### Current Workaround (Hybrid Upload)
+The OQRA v3 Google Gem still natively supports PDFs and image uploads. If a course relies heavily on infographics, diagrams, banners, or custom instructional visuals, you can upload selective PDF printouts or screenshots of those specific pages **alongside** your auto-generated `course_XXXXXXX_OQRA_Bundle.md` file to run a targeted visual review without printing the entire course.
+
+### Roadmap (Next Version)
+The primary goal for the next release is to **restore automated multimodal pedagogical graphic analysis** inside the one-click workflow—combining the speed of the Live Canvas REST API pipeline with automated image retrieval and visual inspection so reviewers get both structural text auditing and full graphic design evaluation without manual PDF exports.
 
 ---
 
