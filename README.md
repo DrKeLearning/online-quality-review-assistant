@@ -1,201 +1,112 @@
-# OQRA–Online Quality Review Assistant 🤖📚
+# OQRA v3 — Online Quality Review Assistant (Live Canvas REST API Workflow)
 
-[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/your-username/oqra)
-[![Rubric Framework](https://img.shields.io/badge/Framework-USF%20Green%20%26%20Gold%20v2.0-emerald.svg)](#knowledgebase--rubric-framework)
-[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-brightgreen.svg)](https://github.com/your-username/oqra/graphs/commit-activity)
+**OQRA (Online Quality Review Assistant)** is an AI-assisted online course quality assurance workflow that pairs a structured 50-standard Green & Gold rubric knowledgebase with a custom Google Gem diagnostic co-pilot.
 
-**OQRA (Online Quality Review Assistant)** is an AI-powered diagnostic system prompt framework designed to evaluate online and hybrid course artifacts against quality assurance standards. 
-
-Engineered with a **zero-assumption diagnostic pipeline**, OQRA minimizes AI hallucinations and ensures evidence-based, audit-ready evaluations of syllabi, course maps, lesson modules, and assessment prompts.
+**OQRA v3** keeps the proven **v2 knowledgebase and 5-step diagnostic prompt architecture** intact while overhauling the course extraction pipeline. Instead of spending ~1 hour manually printing Canvas pages to PDF, merging files, and attaching separate syllabi, OQRA v3 extracts an entire live Canvas course into a single pre-checked Markdown (`.md`) bundle in **under 1 minute**.
 
 ---
 
-## 📋 Table of Contents
-- [Key Features](#-key-features)
-- [Diagnostic Pipeline Architecture](#%EF%B8%8F-diagnostic-pipeline-architecture)
-- [Knowledgebase & Rubric Framework](#-knowledgebase--rubric-framework)
-- [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
-  - [Deployment Options](#deployment-options)
-  - [Usage Workflow](#usage-workflow)
-- [Standardized Output Schema](#-standardized-output-schema)
-- [Versioning & Changelog](#-versioning--changelog)
-- [Contributing](#-contributing)
-- [License](#-license)
+## What's New in OQRA v3
+
+* **1-Click Live Canvas REST API Extraction:** Double-click a desktop launcher (`Run_OQRA_Extractor.bat`), paste a Canvas Course ID or URL, and compile live modules, pages, assignments, rubrics, quizzes, discussions, announcements, and navigation settings into one clean `.md` file.
+* **Automatic PDF & Word Syllabus Conversion:** Integrates Microsoft's **MarkItDown** (`markitdown[pdf,docx]`) to automatically locate attached `.pdf` and `.docx` syllabi in Canvas and convert them into Markdown—while flagging likely image-only scanned PDFs.
+* **Automated Pre-Check Summary & LMS-Level Settings Snapshot:** Computes deterministic counts and percentages at the top of the Markdown bundle (image `alt`-text compliance, descriptive hyperlink rates, heading/table accessibility flags, native Canvas rubric coverage, Gradebook weighting mode, and installed LTI tools).
+* **Exact Location Breadcrumbs:** Stamps every extracted artifact with `[Location: Module > Item]` headers to support strict citation and zero-assumption grounding inside the OQRA Google Gem.
+* **FERPA-Safe by Design:** Extracts only course design structures and instructional content—no student rosters, grades, submissions, or discussion replies are ever pulled.
 
 ---
 
-## ✨ Key Features
+## Prerequisites
 
-* **Strict Evidence Grounding:** Eliminates guesswork and hallucinations by enforcing pure zero-assumption diagnostic rules.
-* **5-Step Diagnostic Protocol:** Executes a sequential evaluation algorithm (Standard Extraction $\rightarrow$ Evidence Gathering $\rightarrow$ Gap Analysis $\rightarrow$ Verdict Determination $\rightarrow$ Reporting).
-* **Standard ID Indexing:** Native tracking and reporting using granular standard codes (e.g., `GR-S1.1` to `GR-S8.7` for Green standards, `GO-S4.6` to `GO-S7.5` for Gold standards).
-* **Objective Verdict Thresholds:** Categorizes compliance using strict passing thresholds (`MET`, `NOT MET`, `INSUFFICIENT DATA`).
-* **Actionable Instructional Design Advice:** Generates precise recommendations whenever a course artifact fails or lacks documented proof for a standard.
+1. **Python 3.10+** — Download from [python.org/downloads](https://www.python.org/downloads/).
+   * **Windows Users:** Check **Add python.exe to PATH** on the first screen of the installer before clicking **Install Now**.
+2. **Canvas LMS Access** — Teacher, Designer, or Admin role in the course(s) you plan to review, with institutional permission to generate a personal Canvas Access Token.
+3. **Google Gemini (Custom Gem)** — Configured with `oqra_knowledgebase_v2.0.md` and `oqra_system-prompt_v3.0.md`.
 
 ---
 
-## **⚙️ Diagnostic Pipeline Architecture**
+## Step-by-Step Setup (First-Time Only)
 
-OQRA operates using a structured 5-step diagnostic loop to evaluate course artifacts:
+### 1. Download or Clone This Repository
+Clone the repo or click **Code → Download ZIP** and extract it to a simple folder without spaces in the path (e.g., `Documents\OQRA_Extractor`).
 
-```mermaid
-graph TD
-    A[Upload Course Artifacts] --> B[Step 1: Extract Standard Rules & Thresholds]
-    B --> C[Step 2: Search Artifacts for Direct Evidence]
-    C --> D[Step 3: Analyze Gaps against Aligned/Violating Criteria]
-    D --> E[Step 4: Determine Verdict: MET / NOT MET / INSUFFICIENT DATA]
-    E --> F[Step 5: Generate Standardized Audit Report]
+### 2. Install Python Dependencies
+Open a terminal inside your project folder and run:
 
+```bash
+python -m pip install -r requirements.txt
 ```
-> 1. **Rule Extraction:** Pulls exact standard summaries, passing thresholds, scope, and criteria from the knowledgebase.  
-> 2. **Evidence Gathering:** Extracts direct quotes, page numbers, and module locations from uploaded course files.  
-> 3. **Gap & Compliance Analysis:** Cross-references course evidence against required elements and known violating examples.  
-> 4. **Verdict Determination:** Assigns an objective status based on strict threshold compliance.  
-> 5. **Diagnostic Reporting:** Renders a clean, structured audit report complete with evidence and actionable recommendations.
 
----
+*(On macOS/Linux, use `python3 -m pip install -r requirements.txt`. On Windows, if `python` is not recognized, try `py -m pip install -r requirements.txt`.)*
 
-## **📖 Knowledgebase & Rubric Framework**
+### 3. Generate a Canvas Access Token
+1. Log into Canvas and go to **Account → Settings**.
+2. Scroll to **Approved Integrations** and click **+ New Access Token**.
+3. Enter a **Purpose** (e.g., `OQRA v3 Local Extractor`) and an **Expiration Date**.
+4. Copy the generated token immediately (Canvas only shows it once).
 
-OQRA is powered by the **OQRA Knowledgebase v2.0**, built on the [USF Green & Gold Rubrics](https://www.usf.edu/innovative-education/digital-learning/digital-learning-design/design-process/commitment-to-excellence.aspx) covering 50 specific review standards across 8 primary General Standards:
-
-| General Standard | Category | Key Focus Areas |
-| :---- | :---- | :---- |
-| **GS 1** | Course Overview & Introduction | Getting started guides, structure, policies, technology requirements |
-| **GS 2** | Learning Outcomes | Measurability (Bloom's), level-appropriateness, explicit alignment |
-| **GS 3** | Assessment & Measurement | Outcome measurement, grading policy clarity, descriptive criteria, integrity |
-| **GS 4** | Instructional Materials | Alignment, preparation relevance, copyright modeling, currency |
-| **GS 5** | Learning Activities & Interaction | Active learning, interaction plans (RSI), community building, application |
-| **GS 6** | Course Technology | Objective support, active engagement tools, data privacy protection |
-| **GS 7** | Learner Support | Technical, accessibility, academic, and student services integration |
-| **GS 8** | Accessibility & Usability | Navigation, readability, accessible text/images/media, vendor VPATs |
-
----
-
-## **📁 Repository Structure**
-
-Plaintext  
-oqra/  
-├── README.md                           \# Master repository documentation  
-├── LICENSE                             \# License file (MIT)  
-├── system\_prompts/  
-│   ├── oqra\_system\_prompt\_v2.0.md      \# Production system prompt  
-│   └── oqra\_system\_prompt\_v1.0.md      \# Legacy prompt (archived)  
-└── knowledgebase/  
-    ├── oqra\_knowledgebase\_v2.0.md  \# Primary Markdown knowledgebase  
-    └── schema\_templates/               \# Output JSON/Markdown schemas
-
----
-
-## **🚀 Getting Started**
-
-### **Deployment Options**
-
-OQRA's system prompt and knowledgebase can be deployed in multiple environments:
-
-#### **1\. Gemini Gems / Custom GPTs**
-
-> 1. Copy the contents of system\_prompts/oqra\_system\_prompt\_v2.0.md into the **Instructions** / **System Prompt** field.
-> 2. Build your own knowledgebase file by modifying either knowledgebase/oqra\_knowledgebase\_v2.0.md or oqra\_knowledgebase\_schema.md and upload it as **Knowledgebase Files**.
-
-Watch the quick setup video below for details: 
-
-https://github.com/user-attachments/assets/fa31cd62-4d53-465a-a24b-440056eabef8
-
-
-
-#### **2\. LLM API / System Message Integration**
-
-Inject the system prompt into your API call payload (e.g., Gemini API, OpenAI API, Anthropic Claude API) alongside your rubric context.
-
-### **Usage Workflow**
-
-> 1. Start a session with OQRA.  
-> 2. Upload course documentation (e.g., Syllabus.pdf, Course\_Map.xlsx, or LMS module exports).  
-> 3. Query OQRA by referencing specific standards or asking general audit questions:  
-   * *"Evaluate GR-S3.2 for the uploaded syllabus."*  
-   * *"Audit General Standard 1 across all provided files."*  
-   * *"Check if the course meets the requirements for GR-S2.1."*
-
----
-
-## **📊 Knowledgebase Schema for Specific Review Standards**
-
-All specific review standards follow the scheme belowt:
-
-* **ID**: [GR-S1.1] *— GR (Green Rubric), S (standard), 1.1 (standard number)* 
-* **Category**: [Course Overview and Introduction] *— Category of the General Standard.*
-* **Summary**: [a headline the standard]  *— A single-line or sentence headline summarizing the standard.*  
-* **Rubric Type**: [Green / Gold]  *— Taken from the USF Green and Gold Online Rubrics.*  
-* **Points**: [1pt / 2pts / 3pts] *— Taken from the USF Green and GOld Online Rubrics.* 
-* **Priority Weight**: [Low / Medium / High] *— Corresponds to the points. Used for the internal processing.*  
-* **Scope of Implementation**: [Enter the scope]  *— Enter where the bot should look at to find evidence for the standard (e.g., orientation module, Course Overview page).*  
-* **Passing Threshold**: [Enter the threshold to meet the standard]  *— Indicate how many instances of the standard a course must have and how many percent of them must meet the evaluation criteria (e.g., Minimum 1 instance providing clear "getting started" instructions, course orientation, and navigational guidance on the course home page or orientation module at the beginning of the course).*  
-* **Annotation**: [A full elaboration on the standard]  *— Adapted from the USF Green and Gold Online Rubrics with further elaborations and clarifications for AI processing.*   
-* **Rationales**: [Rationales for the standard]  *— The bot references this as evidence to suppor its feedback.*   
-* **Note to Reviewers**: [Instructions for reviewers]  *— Adapted from the USF Green and Gold Online Rubrics with further elaborations and clarifications for AI processing.* 
-* **Hybrid Courses**: [Special considerations for hybrid courses  N/A]  *— Adapted from the USF Green and Gold Online Rubrics with further elaborations and clarifications for AI processing.*    
-* **Competency-Based Courses**: [Special considerations for competency-based courses / N/A]  *— Adapted from the USF Green and Gold Online Rubrics with further elaborations and clarifications for AI processing.*  
-* **Synchronous Courses**: [Special considerations for synchronous courses / N/A]  *— Adapted from the USF Green and Gold Online Rubrics with further elaborations and clarifications for AI processing.*   
-* **Aligned Elements**:  
-  * [A specific way the standard can be implemented]  *— The bot references it to increase accuracy and validity of evaluation. This section lists 10 or more examples (one example per list item).*    
-* **Violating Examples**:  
-  * [A specific course design example]  *— The bot references it to increase accuracy and validity of evaluation. This section lists up to 10 examples (one example per list item).*
-
-
-
-## **📊 Standardized Output Schema**
-
-OQRA outputs diagnostic evaluations using a consistent format:
+### 4. Create Your Local `.env` Credentials File
+Copy `.env.example` and rename the copy to `.env` (exact filename—no `.txt` extension). Open `.env` and fill in your institution's base Canvas URL and token:
 
 ```text
-### [Standard ID]: [Standard Title/Summary]
-* **Category**: [Category Name]
-* **Rubric Type**: [Green / Gold] | **Points**: [Xpts] | **Priority Weight**: [High/Medium/Low]
-* **Evaluation Status**: **[MET | NOT MET | INSUFFICIENT DATA]**
-
-#### 1. Evidence & Findings
-* [Direct citation or quote from uploaded documents supporting the finding, referencing file name/location]
-* [Clear explanation of how the evidence satisfies or fails the Passing Threshold]
-
-#### 2. Diagnostic Analysis & Gaps
-* [Brief analysis comparing course design against Aligned Elements or Violating Examples]
-
-#### 3. Actionable Recommendations (Required if NOT MET or INSUFFICIENT DATA)
-* [Specific, step-by-step instructional design advice to align the course with rubric criteria]
+CANVAS_URL=[https://your-institution.instructure.com](https://your-institution.instructure.com)
+CANVAS_TOKEN=paste_your_actual_canvas_access_token_here
 ```
----
 
-## **🔄 Versioning & Changelog**
+> **Security Warning:** Never share `.env`, commit it to GitHub, or upload it to Gemini.
 
-This project uses [Semantic Versioning](https://semver.org/).
-
-### **v2.0.0 (Current Version)**
-
-* 🚀 **Diagnostic Protocol:** Added an explicit 5-step evaluation algorithm to eliminate non-grounded outputs.  
-* 🏷️ **ID Tracking:** Integrated explicit GR-S\#.\# and GO-S\#.\# indexing across all rubrics.
-* 🔣 **Passing Threshhold:** Explicit rating thresholds to determine "Met" or "Not Met" consistently.
-* 📃 **Aligned & Violating Examples:** Expanded examples of meeting or failing to meet the review criteria for each specific standard.
-* 📏 **Character Constraint Removal:** Removed rigid character caps that led to cut-off citations and incomplete feedback.  
-* 📑 **Schema Normalization:** Added standardized outputs for seamless downstream automation.
-* 📄 **Markdown Format:** Shifted from Google Doc to markdown file (.md).
+### 5. Set Up the OQRA v3 Google Gem
+1. Create or edit your **OQRA** Custom Gem in Google Gemini.
+2. Paste the contents of `oqra_system-prompt_v3.0.md` into the Gem's **Instructions**.
+3. Upload `oqra_knowledgebase_v2.0.md` into the Gem's **Knowledge** files.
 
 ---
 
-## **🤝 Contributing**
+## Running an Extraction (~1 Minute per Course)
 
-Contributions to refine prompt engineering techniques, add test cases, or expand knowledgebase schema formats are welcome\!
+### Windows (Double-Click Launcher)
+1. Double-click `Run_OQRA_Extractor.bat` (optional: right-click → **Send to → Desktop (create shortcut)** for 1-click access).
+2. Paste either the numeric **Course ID** (e.g., `1849203`) or the full Canvas **Course URL** (e.g., `https://your-institution.instructure.com/courses/1849203/modules`) and press **Enter**.
+3. Wait ~15–30 seconds for `course_1849203_OQRA_Bundle.md` to appear in the same folder.
+4. Upload that single `.md` file into your OQRA Google Gem and run your review.
 
-> 1. Fork the Repository.  
-> 2. Create your Feature Branch (git checkout \-b feature/PromptEnhancement).  
-> 3. Commit your Changes (git commit \-m 'Refine GR-S3.1 diagnostic rules').  
-> 4. Push to the Branch (git checkout \-b feature/PromptEnhancement).  
-> 5. Open a Pull Request.
+### macOS / Linux (or Command Line)
+```bash
+python3 canvas_api_to_oqra.py 1849203
+```
 
 ---
 
-## **📜 License**
+## What OQRA Automates vs. What Requires Manual Review
 
-Distributed under the **MIT License**. See LICENSE for details.
+OQRA v3's pre-check header is strictly grounded in live API and HTML metadata. The script explicitly notifies the Gem of boundaries it **cannot** inspect automatically so OQRA flags them as `INSUFFICIENT DATA` instead of guessing:
+
+* **Automated Deterministically:** Image `alt` attributes & decorative tags, raw/generic hyperlinks, non-link underlining, native HTML heading hierarchy & table headers, scanned PDF warnings, native Canvas rubric ratios, Gradebook assignment group weights, installed LTI tools, and module/item publishing states.
+* **Manual Reviewer Verification Required:** Video caption accuracy/synchronization (`GR-S8.5`), audio clarity & media player usability (`GR-S8.6`), text color contrast (`GR-S8.2`), live HTTP 404 link checks (`GR-S8.1`), third-party publisher content behind logins, and Course Worksheet exceptions.
+
+---
+
+## Troubleshooting
+
+| Issue | Likely Cause | Fix |
+| :--- | :--- | :--- |
+| `ModuleNotFoundError: No module named 'dotenv'` when double-clicking `.bat` | Windows has multiple Python installations or a VS Code virtual environment | Run `python -c "import sys; print(sys.executable)"` in the terminal where `pip install` succeeded, copy that full `python.exe` path, and replace `python` in `Run_OQRA_Extractor.bat` with `"C:\full\path\to\python.exe"`. |
+| `Could not find CANVAS_URL or CANVAS_TOKEN` | File was saved as `.env.txt` or placed in another folder | Confirm `.env` sits in the exact same folder as `canvas_api_to_oqra.py` and has no `.txt` extension. |
+| `401 Unauthorized` / `Invalid access token` | Token expired or has trailing spaces | Generate a new token in Canvas under **Approved Integrations** and update `.env`. |
+| `403 Forbidden` / `User not authorized` | Account lacks Teacher/Designer access to that Course ID | Verify the Course ID belongs to a course where you hold instructor/designer permissions. |
+
+---
+
+## Privacy & Institutional Compliance
+
+* All course extraction and Markdown conversion runs **100% locally** on your machine.
+* Verify your institution's generative AI data-governance guidelines before uploading proprietary faculty course content to any external LLM interface.
+* Rotate or revoke your Canvas Access Token anytime under **Account → Settings → Approved Integrations**.
+
+---
+
+## Citation & Credits
+
+If you adapt or cite OQRA v3 in your instructional design practice or scholarship, please cite:
+
+> Sato, K. (2026). *Online Quality Review Assistant (OQRA) v3: Live Canvas REST API Course Extraction and Diagnostic Workflow*. GitHub. `https://github.com/DrKeLearning/online-quality-review-assistant`
