@@ -16,6 +16,74 @@
 
 ---
 
+## Rubric Framework & Diagnostic Architecture
+
+While **OQRA v3** introduces the automated Live Canvas REST API extraction pipeline, its diagnostic engine rests on the structured knowledgebase and prompt architecture established in **OQRA v2**.
+
+### Knowledgebase & Rubric Framework
+
+The OQRA Knowledgebase (`oqra_knowledgebase_v2.0.md`) opens with a **Global Definitions** glossary (covering alignment, measurable verbs, RSI, social/teaching presence, netiquette, and VPATs) and organizes **50 Specific Review Standards** across **8 General Standards**:
+
+1. Course Overview and Introduction (9 standards)
+2. Learning Outcomes (5 standards)
+3. Assessments (6 standards)
+4. Instructional Materials (6 standards)
+5. Learning Activities and Learner Interaction (8 standards)
+6. Course Technology (4 standards)
+7. Learner Support (5 standards)
+8. Accessibility and Usability (7 standards)
+
+Standards are categorized into two rubric tiers:
+* **Green Rubric (44 standards, `GR-` prefix):** Foundational quality expectations and core design requirements for online and hybrid courses.
+* **Gold Rubric (6 standards, `GO-` prefix):** Advanced, exemplary instructional design practices focused on critical reflection (`GO-S4.6`), community building (`GO-S5.5`), real-world application (`GO-S5.6`), instructor social presence (`GO-S5.7`), learner resource sharing (`GO-S5.8`), and ongoing learner feedback (`GO-S7.5`).
+
+### Knowledgebase Schema (Specific Review Standards)
+
+To prevent rubric drift and support deterministic auditing, every Specific Review Standard in the Markdown knowledgebase follows an identical machine-readable schema:
+
+| Schema Field | Purpose in Evaluation |
+| :--- | :--- |
+| **`ID`** | Unique identifier specifying tier and standard number (e.g., `GR-S1.1`, `GO-S5.5`). |
+| **`Category` & `Summary`** | General Standard category and concise rubric requirement statement. |
+| **`Rubric Type`, `Points`, & `Priority Weight`** | Tier (`Green` / `Gold`), point value (`1pt`–`3pts`), and triage weight (`High` / `Medium` / `Low`). |
+| **`Scope of Implementation`** | Specific course locations where evidence should exist (e.g., Home page, Syllabus, Module Overviews, Assignments). |
+| **`Passing Threshold`** | Explicit quantitative or frequency benchmark required to pass (e.g., `85% compliance`, `100% compliance`, or `Minimum 1 instance`). |
+| **`Annotation`, `Rationales`, & `Note to Reviewers`** | Operational definitions, pedagogical reasoning, and edge-case reviewer guidance (including critical halt triggers on `GR-S2.1`/`S2.2`). |
+| **Modality-Specific Criteria** | Dedicated rules for `Hybrid Courses`, `Competency-Based Courses`, and `Synchronous Courses` (or `N/A`). |
+| **`Aligned Elements`** | Positive design indicators and concrete examples demonstrating compliance. |
+| **`Violating Examples`** | Concrete non-compliant patterns used as negative guardrails during gap analysis. |
+
+### Standardized Output Schema
+
+OQRA processes every audit request through a **5-step diagnostic pipeline** (*Standard & Rule Extraction → Course Evidence Gathering → Gap & Compliance Analysis → Verdict Determination → Diagnostic Reporting*) governed by strict **Zero Assumption / Pure Grounding** guardrails. Every evaluated standard is returned in the following format:
+
+```markdown
+### [Standard ID]: [Standard Title/Summary]
+* **Category**: [Category Name]
+* **Rubric Type**: [Green / Gold] | **Points**: [Xpts] | **Priority Weight**: [High/Medium/Low]
+* **Evaluation Status**: **[MET | NOT MET | INSUFFICIENT DATA]**
+
+#### 1. Evidence & Findings
+* [Direct citation or quote referencing exact file name / `[Location: ...]` tag]
+* [Explanation of how the evidence satisfies or fails the Passing Threshold]
+
+#### 2. Diagnostic Analysis & Gaps
+* [Comparison of course design against Aligned Elements and Violating Examples]
+
+#### 3. Actionable Recommendations (Required if NOT MET or INSUFFICIENT DATA)
+* [Specific, step-by-step instructional design guidance to align with the rubric]
+```
+
+> **Verdict Logic:** **`MET`** indicates 100% compliance with the standard's passing threshold; **`NOT MET`** flags a missing required component, unmet threshold, or violating example; **`INSUFFICIENT DATA`** enforces pure grounding when required evidence falls outside the uploaded course bundle (e.g., live video caption accuracy or LMS settings not present in the source files).
+
+### Architectural Reference (OQRA v2)
+
+For an in-depth discussion of the knowledgebase engineering, prompt architecture, and benchmarking behind OQRA's core diagnostic system, see:
+
+> Sato, K. (in press). AI-Infused Online Course Quality Assurance: Deploying the Online Quality Review Assistant (OQRA) as an Instructional Design Diagnostic Co-Pilot. *Teaching Repository for AI-Infused Learning (TRAIIL)*.
+
+---
+
 ## Prerequisites
 
 1. **Python 3.10+** — Download from [python.org/downloads](https://www.python.org/downloads/).
