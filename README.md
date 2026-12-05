@@ -58,7 +58,7 @@ CANVAS_TOKEN=paste_your_actual_canvas_access_token_here
 ### 5. Set Up the OQRA v3 Google Gem
 1. Create or edit your **OQRA** Custom Gem in Google Gemini.
 2. Paste the contents of `oqra_system-prompt_v3.0.md` into the Gem's **Instructions**.
-3. Upload `oqra_knowledgebase_v2.0.md` into the Gem's **Knowledge** files.
+3. Upload `oqra_knowledgebase_v3.0.md` into the Gem's **Knowledge** files.
 
 ---
 
