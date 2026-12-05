@@ -9,6 +9,12 @@
 
 **OQRA v3** keeps the proven **v2 knowledgebase and 5-step diagnostic prompt architecture** intact while overhauling the course extraction pipeline. Instead of spending ~1 hour manually printing Canvas pages to PDF, merging files, and attaching separate syllabi, OQRA v3 extracts an entire live Canvas course into a single pre-checked Markdown (`.md`) bundle in **under 1 minute**.
 
+
+
+https://github.com/user-attachments/assets/5b94d46f-8d0a-4144-98ae-d60cf7059f60
+
+
+
 ---
 
 ## What's New in OQRA v3
