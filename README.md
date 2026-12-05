@@ -1,4 +1,3 @@
-# OQRA v3 — Online Quality Review Assistant (Live Canvas REST API Workflow)
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/OQRA_Logo_Inline_Transparent.png">
@@ -6,6 +5,7 @@
     <img alt="OQRA Logo" src="images/oqra-logo-light.png">
   </picture>
 </p>
+# OQRA v3 — Online Quality Review Assistant (Live Canvas REST API Workflow)
 
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/DrKeLearning/online-quality-review-assistant)
 [![Rubric Framework](https://img.shields.io/badge/Framework-USF%20Green%20%26%20Gold%20v3.0-emerald.svg)](#knowledgebase--rubric-framework)
