@@ -1,0 +1,23 @@
+# Local secrets & Canvas API credentials (CRITICAL)
+.env
+.env.*
+!.env.example
+
+# Generated Canvas course bundles & raw exports (prevent uploading course content)
+course_*_OQRA_Bundle.md
+*_OQRA_Bundle.md
+*.imscc
+
+# Python virtual environments & cache files
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
