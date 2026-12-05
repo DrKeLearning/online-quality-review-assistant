@@ -1,0 +1,5 @@
+canvasapi
+beautifulsoup4
+html2text
+python-dotenv
+markitdown[pdf,docx]
