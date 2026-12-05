@@ -1,5 +1,10 @@
 # OQRA v3 — Online Quality Review Assistant (Live Canvas REST API Workflow)
 
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/your-username/oqra)
+[![Rubric Framework](https://img.shields.io/badge/Framework-USF%20Green%20%26%20Gold%20v3.0-emerald.svg)](#knowledgebase--rubric-framework)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-brightgreen.svg)](https://github.com/your-username/oqra/graphs/commit-activity)
+
 **OQRA (Online Quality Review Assistant)** is an AI-assisted online course quality assurance workflow that pairs a structured 50-standard Green & Gold rubric knowledgebase with a custom Google Gem diagnostic co-pilot.
 
 **OQRA v3** keeps the proven **v2 knowledgebase and 5-step diagnostic prompt architecture** intact while overhauling the course extraction pipeline. Instead of spending ~1 hour manually printing Canvas pages to PDF, merging files, and attaching separate syllabi, OQRA v3 extracts an entire live Canvas course into a single pre-checked Markdown (`.md`) bundle in **under 1 minute**.
