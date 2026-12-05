@@ -27,7 +27,7 @@ While **OQRA v3** introduces the automated Live Canvas REST API extraction pipel
 
 ### Knowledgebase & Rubric Framework
 
-The OQRA Knowledgebase (`oqra_knowledgebase_v2.0.md`) opens with a **Global Definitions** glossary (covering alignment, measurable verbs, RSI, social/teaching presence, netiquette, and VPATs) and organizes **50 Specific Review Standards** across **8 General Standards**:
+The OQRA Knowledgebase (`oqra_knowledgebase_v3.0.md`) opens with a **Global Definitions** glossary (covering alignment, measurable verbs, RSI, social/teaching presence, netiquette, and VPATs) and organizes **50 Specific Review Standards** across **8 General Standards**:
 
 1. Course Overview and Introduction (9 standards)
 2. Learning Outcomes (5 standards)
