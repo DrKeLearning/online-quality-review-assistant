@@ -1,10 +1,11 @@
-<p align="center">
+<p align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="images/OQRA_Logo_Inline_Transparent.png">
     <source media="(prefers-color-scheme: light)" srcset="images/OQRA_Logo_Inline_LightMode_Transparent.png">
-    <img alt="OQRA Logo" src="images/oqra-logo-light.png">
+    <img alt="OQRA Logo" src="images/oqra-logo-light.png" width="600">
   </picture>
 </p>
+
 # OQRA v3 — Online Quality Review Assistant (Live Canvas REST API Workflow)
 
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/DrKeLearning/online-quality-review-assistant)
