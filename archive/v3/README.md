@@ -1,8 +1,8 @@
 <p align="left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="images/OQRA_Logo_Inline_Transparent.png">
-    <source media="(prefers-color-scheme: light)" srcset="images/OQRA_Logo_Inline_LightMode_Transparent.png">
-    <img alt="OQRA Logo" src="images/oqra-logo-light.png" width="600">
+    <source media="(prefers-color-scheme: dark)" srcset="/images/OQRA_Logo_Inline_Transparent.png">
+    <source media="(prefers-color-scheme: light)" srcset="/images/OQRA_Logo_Inline_LightMode_Transparent.png">
+    <img alt="OQRA Logo" src="/images/oqra-logo-light.png" width="600">
   </picture>
 </p>
 
